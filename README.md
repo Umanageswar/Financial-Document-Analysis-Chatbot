@@ -1,87 +1,86 @@
-# Financial-Document-Analysis-Chatbot
+# 💰 Financial Document Analysis Chatbot
 
-Project Overview
+An AI-powered chatbot that enables users to interact with **TCS (Tata Consultancy Services) financial documents** and retrieve relevant financial information through natural language questions.
 
-The Financial Document Analysis Chatbot is a Generative AI-based application that allows users to interact with TCS (Tata Consultancy Services) financial documents through a chatbot interface.
+---
 
-The application uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from the preloaded TCS financial document and generate meaningful answers to user questions using a Large Language Model (LLM).
+## 📌 About the Project
 
-Users can ask questions related to the financial information in the document without manually searching through lengthy PDF files.
+The Financial Document Analysis Chatbot is a Generative AI application developed using **Retrieval-Augmented Generation (RAG)**.
 
-Note: This project is specifically built using TCS financial documents. The document is fixed during project development and cannot be changed dynamically through the application. To use a different financial document, the project needs to be configured and rebuilt with the new document.
+It processes a predefined TCS financial PDF document, retrieves relevant information based on user queries, and generates context-aware responses using a Large Language Model (LLM).
 
-Technologies Used
+Instead of manually searching through lengthy financial documents, users can simply ask questions and receive relevant answers through an interactive chatbot interface.
 
-Python: Backend programming.
+> **Note:** This project is specifically developed using predefined TCS financial documents. The document cannot be changed dynamically through the application. To work with a different document, the document source and processing components must be updated and the project must be rebuilt.
 
-Flask: Web application framework.
+---
 
-LangChain: Building the RAG pipeline and handling document processing.
+## 🛠️ Technologies Used
 
-PyPDFLoader: Extracting text from the TCS financial PDF document.
+| Technology | Purpose |
+|:---|:---|
+| Python | Backend programming |
+| Flask | Web application framework |
+| LangChain | RAG pipeline and document processing |
+| PyPDFLoader | PDF text extraction |
+| RecursiveCharacterTextSplitter | Text chunking |
+| Hugging Face Embeddings | Text embedding generation |
+| FAISS | Vector storage and similarity search |
+| Groq LLM | AI response generation |
+| HTML & CSS | User interface |
 
-RecursiveCharacterTextSplitter: Splitting extracted text into manageable chunks.
+---
 
-Hugging Face Embeddings: all-mpnet-base-v2 for generating text embeddings.
+## ⚙️ How It Works
 
-FAISS: Storing embeddings and performing similarity searches.
+The application follows a Retrieval-Augmented Generation (RAG) architecture.
 
-Groq LLM: Generating responses based on retrieved document context.
+1. **Document Loading:** Loads the predefined TCS financial PDF using PyPDFLoader.
+2. **Text Extraction:** Extracts textual information from the PDF.
+3. **Text Splitting:** Splits the extracted content into smaller chunks using RecursiveCharacterTextSplitter.
+4. **Embedding Generation:** Generates vector embeddings using the `all-mpnet-base-v2` model.
+5. **Vector Storage:** Stores the embeddings in the FAISS vector database.
+6. **Similarity Search:** Retrieves relevant document chunks based on the user's question.
+7. **Response Generation:** Passes the retrieved context to the Groq LLM to generate an answer.
+8. **Answer Display:** Displays the generated response through the Flask chatbot interface.
 
-HTML & CSS: Designing the chatbot interface.
+---
 
-Working Process
+## 🔑 Key Features
 
-Document Loading: The predefined TCS financial PDF document is loaded using PyPDFLoader.
+- 🤖 AI-powered question answering
+- 📄 Predefined TCS financial document analysis
+- 🔍 Semantic search using FAISS
+- 🧠 Retrieval-Augmented Generation (RAG)
+- 💬 Context-aware responses using Groq LLM
+- ⚡ Fast information retrieval
+- 🌐 Interactive chatbot interface
 
-Text Extraction: Text content is extracted from the PDF document.
+---
 
-Text Splitting: The extracted text is divided into smaller chunks using RecursiveCharacterTextSplitter with a chunk size of 2000 and overlap of 500.
+## 💡 Example Questions
 
-Embedding Generation: Hugging Face's all-mpnet-base-v2 model converts the text chunks into vector embeddings.
+Users can interact with the chatbot by asking questions such as:
 
-Vector Storage: FAISS stores the generated embeddings for efficient similarity-based retrieval.
+- What is the financial performance of TCS?
+- Summarize the financial information in the document.
+- What are the key financial highlights?
+- Explain the revenue-related information.
+- What important financial details are mentioned in the document?
 
-Question Processing: When a user enters a question, the system searches for relevant information in the FAISS vector store.
+---
 
-Response Generation: The retrieved document context is passed to the Groq LLM, which generates a relevant response.
+## ⚠️ Project Limitation
 
-Answer Display: The generated answer is displayed to the user through the Flask chatbot interface.
+This application works with a predefined TCS financial document. It does not support dynamically uploading or switching documents through the chatbot interface.
 
-Key Features
+To analyze another financial document, the document source must be replaced and the document processing, embedding generation, and FAISS vector storage components must be rebuilt.
 
-AI-powered question answering.
+---
 
-Analysis of predefined TCS financial documents.
+## 👨‍💻 Author
 
-Retrieval-Augmented Generation (RAG) implementation.
+**Ganji Uma Nageswar**
 
-Semantic search using FAISS vector database.
-
-Context-aware responses using Groq LLM.
-
-Interactive chatbot interface.
-
-Automated PDF text extraction and processing.
-
-Application Use Cases
-
-Users can ask questions such as:
-
-What is the financial performance of TCS?
-
-Summarize the financial information in the document.
-
-What are the key financial highlights?
-
-Explain the revenue-related information.
-
-What important financial details are mentioned in the document?
-
-Project Limitation
-
-This application is designed specifically for the predefined TCS financial document. Users cannot upload or switch to another financial document dynamically. Using a different document requires updating the document source and rebuilding the document-processing and vector-storage components.
-
-Author
-
-Ganji Uma Nageswar
+*Generative AI | Python | Flask | RAG*
