@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Financial Document Analysis Chatbot</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>TCS Document Chatbot</h1>
+
+    <p>Ask questions about the TCS PDF document</p>
+
+    <textarea id="question"
+              placeholder="Enter your question here..."
+              rows="5"
+              cols="60"></textarea>
+
+    <br><br>
+
+    <button onclick="askQuestion()">Submit</button>
+
+    <h3>Chatbot Response:</h3>
+
+    <p id="answer">Your answer will appear here...</p>
+
+    <script>
+
+        async function askQuestion() {
+
+            let question = document.getElementById("question").value;
+
+            if (question.trim() === "") {
+                alert("Please enter a question");
+                return;
+            }
+
+            let response = await fetch("/tcs", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    "tcs_question": question
+                })
+
+            });
+
+            let data = await response.json();
+
+            document.getElementById("answer").innerText =
+                data.groq_response;
+
+        }
+
+    </script>
+
+</body>
+</html>
